@@ -1,0 +1,8 @@
+{
+    "uuid": "vigil@ronitjadhav",
+    "name": "Vigil",
+    "description": "Keeps your laptop awake while AI agents work.\n\nA Quick Settings toggle that blocks suspend, both on idle and when the laptop lid closes, so long-running agents, builds and downloads can finish. The screen still locks. Every login starts with it off.\n\nRuns in the lock screen too: locking must not release the suspend block.",
+    "shell-version": ["46", "47", "48", "49", "50", "51"],
+    "session-modes": ["user", "unlock-dialog"],
+    "url": "https://github.com/ronitjadhav/vigil"
+}

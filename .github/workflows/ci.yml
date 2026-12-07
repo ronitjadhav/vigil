@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install gjs
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gjs
+      # make test needs a logged-in session (logind, gnome-session), which a runner lacks.
+      - name: inhibitor.js loads without GNOME Shell
+        run: gjs -m inhibitor.js
+      - name: Lint
+        run: make lint
+      - name: Validate metadata.json
+        run: python3 -m json.tool metadata.json > /dev/null
