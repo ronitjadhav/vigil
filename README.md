@@ -30,7 +30,7 @@ While the toggle is on, the extension holds two locks and releases them when you
 
 A plain `sleep` inhibitor is not enough: logind ignores those for the lid switch by default (`LidSwitchIgnoreInhibited=yes`). Both locks belong to GNOME Shell, so they go away if the shell exits, and no system setting is changed.
 
-The extension also runs on the lock screen (session mode `unlock-dialog`). Without that, GNOME would disable it when the screen locks and the laptop would suspend.
+The extension also runs on the lock screen (session mode `unlock-dialog`). Without that, GNOME would disable it when the screen locks and the laptop would suspend. GNOME still disables and re-enables it on lock when an extension enabled before it does not run there. Vigil keeps its locks through that.
 
 Check that the lid lock is held:
 
